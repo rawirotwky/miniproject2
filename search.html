@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ค้นหาแพที่พัก</title>
+    <link rel="stylesheet" href="search2.css">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: url("แพ.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header, footer {
+            background: rgba(0, 102, 102, 0.9);
+            color: #fff;
+            padding: 15px;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .search-box, .raft-card {
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,.2);
+        }
+
+        .btn {
+            background: #006666;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn.small {
+            font-size: 14px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #cc0000;
+        }
+
+        .badge.available {
+            background: #28a745;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* ====== การ์ดแพ ====== */
+        .raft-card {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .raft-info {
+            flex: 1;
+        }
+
+        .raft-image {
+            width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .raft-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ระบบค้นหาแพที่พัก</h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="register.html">สมัครสมาชิก</a>
+        <a href="login.html">เข้าสู่ระบบ</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <div class="search-box">
+        <h2>ค้นหาแพว่าง</h2>
+
+        <label>วันที่เข้าพัก</label><br>
+        <input type="date" id="checkin"><br><br>
+
+        <label>วันที่ออก</label><br>
+        <input type="date" id="checkout"><br><br>
+
+        <label>ประเภทแพ</label><br>
+        <select id="type">
+            <option value="all">ทั้งหมด</option>
+            <option value="VIP">VIP</option>
+            <option value="Standard">Standard</option>
+        </select><br><br>
+
+        <button class="btn" onclick="searchRaft()">ค้นหาแพ</button>
+    </div>
+
+    <div id="result">
+        <p style="color:#333;">กรุณากรอกข้อมูลแล้วกดค้นหาแพ</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 ระบบจองแพเขื่อนบางลาง</p>
+</footer>
+
+<script>
+/* ===== ข้อมูลแพ ===== */
+const rafts = [
+    {
+        raft_id: 301,
+        raft_name: "แพ VIP ริมน้ำ",
+        type_name: "VIP",
+        description: "แพห้องแอร์ พร้อมอ่างจากุซซี่",
+        max_people: 4,
+        price: 2500,
+        location: "โซน A",
+        image: "vip.jpg"
+    },
+    {
+        raft_id: 302,
+        raft_name: "แพธรรมชาติ",
+        type_name: "Standard",
+        description: "แพพัดลม บรรยากาศธรรมชาติ",
+        max_people: 6,
+        price: 1800,
+        location: "โซน B",
+        image: "standard.jpg"
+    }
+];
+
+/* ===== ค้นหาแพ ===== */
+function searchRaft() {
+    const type = document.getElementById("type").value;
+    const result = document.getElementById("result");
+    result.innerHTML = "";
+
+    let found = false;
+
+    rafts.forEach(raft => {
+        if (type === "all" || raft.type_name === type) {
+            found = true;
+
+            result.innerHTML += `
+                <div class="raft-card">
+                    <div class="raft-info">
+                        <span class="badge available">ว่าง</span>
+                        <h3>${raft.raft_name}</h3>
+                        <p>ประเภท: ${raft.type_name}</p>
+                        <p>${raft.description}</p>
+                        <p>รองรับ ${raft.max_people} คน</p>
+                        <p>โซน: ${raft.location}</p>
+                        <p class="price">${raft.price.toLocaleString()} บาท / คืน</p>
+                        <button class="btn small"
+                            onclick="selectRaft(${raft.raft_id})">
+                            เลือกแพ
+                        </button>
+                    </div>
+
+                    <div class="raft-image">
+                        <img src="${raft.image}" alt="รูปแพ">
+                    </div>
+                </div>
+            `;
+        }
+    });
+
+    if (!found) {
+        result.innerHTML = "<p style='color:red;'>ไม่พบแพที่ตรงเงื่อนไข</p>";
+    }
+}
+
+/* ===== เลือกแพ ===== */
+function selectRaft(raftId) {
+    const selected = rafts.find(r => r.raft_id === raftId);
+    localStorage.setItem("selectedRaft", JSON.stringify(selected));
+
+    const isMember = localStorage.getItem("member");
+
+    if (!isMember) {
+        alert("กรุณาสมัครสมาชิกก่อนทำการจอง");
+        window.location.href = "register.html";
+    } else {
+        window.location.href = "payment.html";
+    }
+}
+</script>
+
+</body>
+</html>

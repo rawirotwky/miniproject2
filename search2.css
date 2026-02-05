@@ -1,0 +1,202 @@
+/* =======================
+   RESET & GLOBAL
+======================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #333;
+}
+
+/* =======================
+   HEADER
+======================= */
+header {
+    background: rgba(0, 102, 102, 0.9);
+    color: #fff;
+    padding: 15px 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+nav {
+    margin-top: 8px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* =======================
+   CONTAINER
+======================= */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+/* =======================
+   SEARCH BOX
+======================= */
+.search-box {
+    width: 320px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,.2);
+    margin-bottom: 25px;
+}
+
+.search-box h2 {
+    margin-top: 0;
+    color: #006666;
+}
+
+.search-box label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.search-box input,
+.search-box select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* =======================
+   BUTTON
+======================= */
+.btn {
+    margin-top: 15px;
+    background: #006666;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #004d4d;
+}
+
+.btn.small {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* =======================
+   RESULT AREA
+======================= */
+.result-area {
+    margin-top: 20px;
+}
+
+/* =======================
+   RAFT CARD
+======================= */
+.raft-card {
+    display: flex;
+    gap: 20px;
+    background: rgba(255,255,255,0.95);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,.2);
+    position: relative;
+}
+
+.raft-card img {
+    width: 260px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ข้อมูลแพ */
+.raft-info h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #006666;
+}
+
+.raft-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* ราคา */
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #cc0000;
+    margin-top: 10px;
+}
+
+/* =======================
+   BADGE
+======================= */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.badge.available {
+    background: #28a745;
+    color: #fff;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+    background: rgba(0, 102, 102, 0.9);
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+
+    .raft-card {
+        flex-direction: column;
+    }
+
+    .raft-card img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}

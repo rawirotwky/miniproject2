@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Banglang Raft Booking</title>
+    <link rel="stylesheet" href="css.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 15px;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .hero {
+            background-image: url("3.jpg"); /* 🔴 รูปที่เพิ่ม */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .btn {
+            background: #006666;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #003333;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>แพเขื่อนบางลาง</h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="search.html">ค้นหาแพ</a>
+        <a href="login.html">เข้าสู่ระบบ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>ระบบจองแพที่พักออนไลน์</h2>
+    <p>สะดวก รวดเร็ว ปลอดภัย</p>
+    <button class="btn" onclick="startBooking()">เริ่มจองแพ</button>
+</section>
+
+<footer>
+    <p>© 2026 Banglang Raft Booking</p>
+</footer>
+
+<script>
+function startBooking() {
+    const isMember = localStorage.getItem("member");
+
+    if (!isMember) {
+        alert("กรุณาสมัครสมาชิกก่อนทำการจองแพ");
+        window.location.href = "register.html";
+    } else {
+        window.location.href = "search.html";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ชำระเงิน</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            min-height: 100vh;
+
+            /* ✅ พื้นหลัง */
+            background: url("4.jpg") no-repeat center center fixed;
+            background-size: cover;
+
+            /* จัดกล่องให้อยู่กลางจอ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.95);
+            width: 400px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,.3);
+        }
+
+        .price {
+            font-size: 20px;
+            color: #cc0000;
+        }
+
+        button {
+            background: #006666;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #004d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>สรุปการจองแพ</h2>
+    <div id="detail"></div>
+    <br>
+    <button onclick="pay()">ยืนยันการชำระเงิน</button>
+</div>
+
+<script>
+const raft = JSON.parse(localStorage.getItem("selectedRaft"));
+
+if (!raft) {
+    alert("ไม่พบข้อมูลแพ");
+    window.location.href = "search.html";
+}
+
+document.getElementById("detail").innerHTML = `
+    <p><b>ชื่อแพ:</b> ${raft.raft_name}</p>
+    <p><b>ประเภท:</b> ${raft.type_name}</p>
+    <p><b>โซน:</b> ${raft.location}</p>
+    <p class="price"><b>ราคา:</b> ${raft.price.toLocaleString()} บาท</p>
+`;
+
+function pay() {
+    alert("✅ ชำระเงินสำเร็จ");
+    localStorage.removeItem("selectedRaft");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>สมัครสมาชิก</title>
+    <link rel="stylesheet" href="search1.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* ✅ พื้นหลัง */
+            background: url("6.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header {
+            background: rgba(0,102,102,0.9);
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 15px rgba(0,0,0,.3);
+        }
+
+        .search-box label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            margin-top: 15px;
+            width: 100%;
+            background: #006666;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #004d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>สมัครสมาชิก</h1>
+</header>
+
+<section class="container">
+    <div class="search-box">
+        <h2>สมัครสมาชิก</h2>
+
+        <label>ชื่อ - นามสกุล</label>
+        <input type="text" id="name">
+
+        <label>อีเมล</label>
+        <input type="email" id="email">
+
+        <label>รหัสผ่าน</label>
+        <input type="password" id="password">
+
+        <button class="btn" onclick="register()">สมัครสมาชิก</button>
+
+        <p id="result" style="margin-top:15px;"></p>
+    </div>
+</section>
+
+<script>
+function register() {
+
+    // บันทึกสถานะสมาชิก (จำลองระบบ)
+    localStorage.setItem("member", "true");
+
+    // แสดงผลลัพธ์
+    document.getElementById("result").innerHTML =
+        "<span style='color:green;'>✔ สมัครสมาชิกสำเร็จ กำลังกลับไปหน้าแรก...</span>";
+
+    // หน่วงเวลา 2 วินาที แล้วกลับหน้าแรก
+    setTimeout(function () {
+        window.location.href = "index.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

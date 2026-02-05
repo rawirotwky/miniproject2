@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เข้าสู่ระบบ</title>
+    <link rel="stylesheet" href="css.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* ✅ พื้นหลัง */
+            background: url("7.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        header {
+            background: rgba(0,102,102,0.9);
+            color: #fff;
+            padding: 15px;
+        }
+
+        nav a {
+            color: #fff;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .container {
+            min-height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,.3);
+        }
+
+        .card label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .card input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            margin-top: 15px;
+            width: 100%;
+            background: #006666;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #004d4d;
+        }
+
+        .text-center {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>เข้าสู่ระบบ</h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="search.html">ค้นหาแพ</a>
+    </nav>
+</header>
+
+<section class="container">
+    <form class="card">
+        <h2>เข้าสู่ระบบสมาชิก</h2>
+
+        <label>อีเมล / เบอร์โทร</label>
+        <input type="text" placeholder="example@email.com" required>
+
+        <label>รหัสผ่าน</label>
+        <input type="password" required>
+
+        <button class="btn" type="submit">เข้าสู่ระบบ</button>
+
+        <p class="text-center">
+            ยังไม่มีบัญชี?
+            <a href="register.html">สมัครสมาชิก</a>
+        </p>
+    </form>
+</section>
+
+</body>
+</html>
